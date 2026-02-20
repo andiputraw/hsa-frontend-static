@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="assets/img/logo-HIMAKOM.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Himakom</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary-blue': '#345FB4',
+            },
+          },
+        },
+      }
+    </script>
+
+    <style>
+      :root {
+        --primary-blue: #345FB4;
+        --manrope-font: 'Manrope', sans-serif;
+        --parisienne-font: 'Parisienne', cursive;
+      }
+
+      * {
+        font-family: var(--manrope-font);
+      }
+
+      .manrope-font {
+        font-family: var(--manrope-font) !important;
+      }
+
+      .parisienne-font {
+        font-family: var(--parisienne-font) !important;
+      }
+
+      /* Mobile menu animation */
+      .mobile-menu-enter {
+        opacity: 1;
+        transform: translateY(0);
+        transition: all 0.2s ease;
+      }
+
+      .mobile-menu-hidden {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        display: none;
+      }
+
+      /* Hamburger animation */
+      .hamburger-open .bar-top {
+        transform: rotate(45deg) translateY(6px);
+      }
+
+      .hamburger-open .bar-mid {
+        opacity: 0;
+      }
+
+      .hamburger-open .bar-bot {
+        transform: rotate(-45deg) translateY(-6px);
+      }
+
+      /* img kabinet mask */
+      .img-card-kabinet {
+        -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 60%, transparent 94%);
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="fixed top-0 w-full bg-white border-b border-gray-100 z-50 shadow-sm">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+
+          <!-- Logo -->
+          <div class="flex items-center space-x-3">
+            <img src="assets/img/logo-HIMAKOM.png" alt="logo-Himakom" class="w-10 h-auto" />
+          </div>
+
+          <!-- Desktop Navigation Links -->
+          <div class="hidden lg:flex px-30 items-center space-x-10 manrope-font font-semibold">
+            <a href="#home" class="nav-link transition-colors pb-1" data-section="home">Beranda</a>
+            <a href="#kabinet" class="nav-link transition-colors pb-1" data-section="kabinet">Kabinet</a>
+            <a href="#dbu" class="nav-link transition-colors pb-1" data-section="dbu">DBU</a>
+            <a href="#timeline" class="nav-link transition-colors pb-1" data-section="timeline">Masa ke Masa</a>
+            <a href="#contact" class="nav-link transition-colors pb-1" data-section="contact">Hubungi Kami</a>
+          </div>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="hamburger-btn" class="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors" onclick="toggleMobileMenu()">
+            <div class="w-6 h-6 flex flex-col justify-center space-y-1" id="hamburger-icon">
+              <span class="bar-top w-full h-0.5 bg-gray-700 rounded transition-all origin-center block"></span>
+              <span class="bar-mid w-full h-0.5 bg-gray-700 rounded transition-all block"></span>
+              <span class="bar-bot w-full h-0.5 bg-gray-700 rounded transition-all origin-center block"></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu-hidden lg:hidden mt-4 py-2 border-t border-gray-100">
+          <div class="flex flex-col gap-2">
+            <a href="#home" class="nav-link-mobile py-2 px-4 rounded-lg transition-colors text-gray-700 hover:text-blue-600 hover:bg-gray-50" data-section="home" onclick="closeMobileMenu()">Beranda</a>
+            <a href="#kabinet" class="nav-link-mobile py-2 px-4 rounded-lg transition-colors text-gray-700 hover:text-blue-600 hover:bg-gray-50" data-section="kabinet" onclick="closeMobileMenu()">Kabinet</a>
+            <a href="#dbu" class="nav-link-mobile py-2 px-4 rounded-lg transition-colors text-gray-700 hover:text-blue-600 hover:bg-gray-50" data-section="dbu" onclick="closeMobileMenu()">DBU</a>
+            <a href="#timeline" class="nav-link-mobile py-2 px-4 rounded-lg transition-colors text-gray-700 hover:text-blue-600 hover:bg-gray-50" data-section="timeline" onclick="closeMobileMenu()">Masa ke Masa</a>
+            <a href="#contact" class="nav-link-mobile py-2 px-4 rounded-lg transition-colors text-gray-700 hover:text-blue-600 hover:bg-gray-50" data-section="contact" onclick="closeMobileMenu()">Hubungi Kami</a>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- ===================== HERO SECTION (AboutSection) ===================== -->
+    <section class="bg-white-100 px-5 md:px-10 lg:px-40 pt-30 pb-30 gap-10" id="home">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+
+        <!-- Bagian Teks -->
+        <div class="flex-1" data-aos="fade-up-right">
+          <p class="text-lg lg:text-2xl font-semibold max-w-xl mb-4 animate-fade-in poppins-font">
+            Selamat Datang di Laman
+          </p>
+          <h1 class="text-4xl md:text-6xl font-bold mb-6 manrope-font">
+            Himpunan Mahasiswa Komputer
+          </h1>
+          <h2 class="text-lg lg:text-xl font-normal manrope-font text-[#757095] tracking-[-0.02em] mb-8 max-w-[570px]">
+            Himpunan Mahasiswa Komputer (HIMAKOM) adalah satu-satunya organisasi yang berwenang dan bertanggung jawab
+            mengelola, membina, mengembangkan &amp; mengkoordinasikan seluruh mahasiswa jurusan teknik komputer dan
+            informatika di Politeknik Negeri Bandung
+          </h2>
+        </div>
+
+        <!-- Bagian Gambar -->
+        <div class="w-full md:w-175 max-w-[590px] flex flex-col items-center" data-aos="fade-up">
+          <img src="assets/img/welcome-footage.png" alt="welcome-footage" class="w-full h-auto" />
+        </div>
+      </div>
+
+      <!-- Siapa Kami -->
+      <div class="w-full mt-20 text-center" data-aos="fade-up">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Siapa Kami?</h2>
+        <p class="text-gray-600 text-md md:text-lg lg:text-xl">
+          Himpunan Mahasiswa Komputer (HIMAKOM) adalah satu-satunya organisasi yang berwenang dan bertanggung jawab
+          mengelola, membina, mengembangkan &amp; mengkoordinasikan seluruh mahasiswa jurusan teknik komputer dan informatika
+          di Politeknik Negeri Bandung.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== KABINET SECTION ===================== -->
+    <section class="relative pb-30 md:pb-50 lg:pb-70 xl:pb-100 bg-[#345FB4] flex flex-col items-center px-5 md:px-10 lg:px-40" id="kabinet">
+
+      <!-- Top Wave SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="absolute -top-1 z-0 md:-top-8 w-full">
+        <path fill="#fff" fill-opacity="1" d="M0,128L120,138.7C240,149,480,171,720,165.3C960,160,1200,128,1320,112L1440,96L1440,0L1320,0C1200,0,960,0,720,0C480,0,240,0,120,0L0,0Z"></path>
+      </svg>
+
+      <!-- Kabinet Logo -->
+      <img src="assets/img/kabinet/resonansicita.png" alt="Kabinet Logo" class="w-[150px] md:w-[250px] lg:w-[250px] z-10 bg-white rounded-full p-5" />
+
+      <h1 class="mt-10 md:mt-15 text-3xl md:text-4xl text-white font-extrabold text-center uppercase" data-aos="fade-right">Kabinet Resonansi Cita</h1>
+      <p class="text-white text-md md:text-xl lg:text-2xl xl:px-30 text-center mt-5 font-medium" data-aos="fade-right">Setiap cita yang lahir di Himakom Polban mampu beresonansi, menyatu, dan diwujudkan demi kebermanfaatan yang berkelanjutan.</p>
+
+      <!-- Visi Section -->
+      <div class="flex items-center justify-center flex-col mt-10 w-full" data-aos="fade-up">
+        <h1 class="text-white text-center text-2xl md:text-3xl font-extrabold">Visi</h1>
+        <p class="text-white text-center text-sm md:text-lg lg:text-xl xl:px-50 mt-3">Himpunan Mahasiswa Komputer sebagai rumah tumbuh yang inklusif dan progresif bagi seluruh anggota guna menebar manfaat berlandaskan Tridharma Perguruan Tinggi</p>
+      </div>
+
+      <!-- Misi Section -->
+      <div class="flex items-center justify-center flex-col mt-10 w-full mb-10" data-aos="fade-up">
+        <h1 class="text-white text-center text-2xl md:text-3xl font-extrabold">Misi</h1>
+        <div class="w-full mt-1 grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4 justify-items-center">
+
+          <!-- Misi Card: Harmonisasi Cita -->
+          <div class="w-80 flex flex-col items-center justify-start mt-5">
+            <h1 class="text-white text-xl md:text-2xl lg:text-3xl text-center">Harmonisasi Cita</h1>
+            <div class="w-[50%] h-[4px] bg-white/50 rounded-full mt-3"></div>
+            <p class="text-white text-sm md:text-lg lg:text-xl text-center mt-5">Membangun lingkungan yang suportif dan kolaboratif demi terwujudnya partisipasi aktif setiap anggota.</p>
+          </div>
+
+          <!-- Misi Card: Akselerasi Cita -->
+          <div class="w-80 flex flex-col items-center justify-start mt-5">
+            <h1 class="text-white text-xl md:text-2xl lg:text-3xl text-center">Akselerasi Cita</h1>
+            <div class="w-[50%] h-[4px] bg-white/50 rounded-full mt-3"></div>
+            <p class="text-white text-sm md:text-lg lg:text-xl text-center mt-5">Mengakselerasi pengembangan kemampuan dan pola pikir anggota berdasarkan minat, bakat dan latar belakang keilmuan.</p>
+          </div>
+
+          <!-- Misi Card: Aktualisasi Cita -->
+          <div class="w-80 flex flex-col items-center justify-start mt-5">
+            <h1 class="text-white text-xl md:text-2xl lg:text-3xl text-center">Aktualisasi Cita</h1>
+            <div class="w-[50%] h-[4px] bg-white/50 rounded-full mt-3"></div>
+            <p class="text-white text-sm md:text-lg lg:text-xl text-center mt-5">Menyediakan wadah bagi anggota untuk mengaktualisasikan ilmu, kemampuan, dan karya melalui program kerja dan pergerakan.</p>
+          </div>
+
+          <!-- Misi Card: Bakti Cita -->
+          <div class="w-80 flex flex-col items-center justify-start mt-5">
+            <h1 class="text-white text-xl md:text-2xl lg:text-3xl text-center">Bakti Cita</h1>
+            <div class="w-[50%] h-[4px] bg-white/50 rounded-full mt-3"></div>
+            <p class="text-white text-sm md:text-lg lg:text-xl text-center mt-5">Mengoptimalkan peran anggota untuk kebermanfaatan masyarakat sesuai kompetensi melalui kolaborasi dengan pihak eksternal guna memperluas dampak positif HIMAKOM POLBAN.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Wave SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="absolute -bottom-1 z-0 w-full">
+        <path fill="#fff" fill-opacity="1" d="M0,128L120,138.7C240,149,480,171,720,165.3C960,160,1200,128,1320,112L1440,96L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+      </svg>
+    </section>
+
+    <!-- ===================== DBU SECTION ===================== -->
+    <section class="h-full bg-white flex flex-col items-center justify-start py-30" id="dbu">
+      <h1 class="text-2xl md:text-4xl font-extrabold text-center" data-aos="fade-up-right">Departemen, Biro dan Unit</h1>
+
+      <div class="mt-10 lg:mt-20 flex flex-wrap align-center justify-center gap-5 lg:gap-10">
+
+        <!-- Senor -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#92BCFF] to-[#5F9DFF]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Departemen</p>
+          <img src="assets/img/logo/senor.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">Senor</h1>
+            <p class="text-[16px] font-medium">Departemen Seni dan Olahraga, berfokus untuk mengembangkan kekeluargaan, kebersamaan dan chemistry antara anggota HIMAKOM dalam bidang seni dan olahraga.</p>
+          </div>
+        </div>
+
+        <!-- Adkes -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#FFF2BC] to-[#FEE36D]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Biro</p>
+          <img src="assets/img/logo/adkes.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">Adkes</h1>
+            <p class="text-[16px] font-medium">Biro Administrasi dan Kesekretariatan, bertanggung jawab terhadap pembuatan serta pengelolaan administrasi dan kesekretariatan di Himpunan Mahasiswa Komputer.</p>
+          </div>
+        </div>
+
+        <!-- Ilprof -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#FFD15E] to-[#27599C]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Departemen</p>
+          <img src="assets/img/logo/ilprof.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">Ilprof</h1>
+            <p class="text-[16px] font-medium">Departemen Komunikasi dan Informasi, berfokus pada bidang pendidikan, penalaran, atau pengembangan keilmuan latar belakang Jurusan Teknik Komputer dan Informatika.</p>
+          </div>
+        </div>
+
+        <!-- Teknologi -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#00AAFF] to-[#286DDE]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Unit</p>
+          <img src="assets/img/logo/tekno.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">Teknologi</h1>
+            <p class="text-[16px] font-medium">Unit Teknologi, berfokus meningkatkan kualitas keilmuan di bidang informatika dan mengembangkan minat dan bakatnya di bidang teknologi</p>
+          </div>
+        </div>
+
+        <!-- Kesra -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#97E75C] to-[#4AD188]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Biro</p>
+          <img src="assets/img/logo/kesra.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">Kesra</h1>
+            <p class="text-[16px] font-medium">Biro Keuangan, berfokus dalam mengelola dan melayani administrasi keuangan dan mewadahi kegiatan entrepreneurship dalam bentuk membangun usaha.</p>
+          </div>
+        </div>
+
+        <!-- PSDA -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#217A3C] to-[#36C160]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Departemen</p>
+          <img src="assets/img/logo/psda.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">PSDA</h1>
+            <p class="text-[16px] font-medium">Departemen Pengembangan Sumber Daya Anggota, berfokus dalam mengembangkan kualitas dan potensi anggota Himpunan.</p>
+          </div>
+        </div>
+
+        <!-- Kominfo -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#4494FF] to-[#B6D8F3]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Biro</p>
+          <img src="assets/img/logo/kominfo.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">Kominfo</h1>
+            <p class="text-[16px] font-medium">Departemen Komunikasi dan Informasi, berfokus pada bidang pelayanan komunikasi dan informasi HIMAKOM POLBAN.</p>
+          </div>
+        </div>
+
+        <!-- Luhim -->
+        <div class="w-80 lg:w-100 h-65 relative rounded-xl border border-[#345FB4] bg-gradient-to-t from-[#4A9BC7] to-[#9CAF5F]" data-aos="zoom-in-up">
+          <img src="assets/img/bg-card.png" alt="bg-card" class="w-full h-full object-cover" />
+          <p class="absolute top-5 left-5 text-[16px] font-medium">Departemen</p>
+          <img src="assets/img/logo/luhim.png" alt="Logo DBU" class="w-[80px] h-[80px] absolute top-5 right-5" />
+          <div class="absolute bottom-0 mx-5 my-5 text-wrap break-words">
+            <h1 class="text-[24px] font-extrabold">Luhim</h1>
+            <p class="text-[16px] font-medium">Departemen Luar Himpunan merupakan, berfokus dalam menjalin hubungan dan kerjasama antara HIMAKOM POLBAN dengan pihak eksternal HIMAKOM POLBAN.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== TIMELINE SECTION ===================== -->
+    <section class="relative flex flex-col items-center justify-center overflow-hidden py-20 lg:py-50" id="timeline">
+
+      <!-- Background Image -->
+      <img src="assets/img/BG-FotoHimpunan.png" alt="bg-fotohimp" class="absolute inset-0 w-full h-full object-cover" style="z-index:-11;" />
+      <div class="absolute inset-0 backdrop-blur-sm bg-blue-500/30" style="z-index:-10;"></div>
+
+      <!-- Timeline Grid -->
+      <div class="gap-10 grid grid-cols-1 md:grid-cols-3 justify-items-center items-center">
+
+        <!-- Reformasi Aksi -->
+        <div class="flex flex-col items-center" data-aos="zoom-in-up">
+          <img src="assets/img/kabinet/reformasiaksi.png" alt="logo-reformasi" class="w-20 h-20 object-cover rounded-full bg-white p-2 mb-5" />
+          <h1 class="text-white text-center text-xl font-extrabold manrope-font">Reformasi Aksi</h1>
+          <p class="text-white text-center text-lg font-bold manrope-font">2024</p>
+        </div>
+
+        <!-- Resonansi Cita (Center - bigger) -->
+        <div class="flex flex-col items-center" data-aos="zoom-in-up" data-aos-delay="1000">
+          <img src="assets/img/kabinet/resonansicita.png" alt="logo-resonansi" class="w-50 lg:w-70 h-auto object-cover rounded-full bg-white p-5 mb-5" />
+          <h1 class="text-white text-center text-3xl font-extrabold manrope-font">Resonansi Cita</h1>
+          <p class="text-white text-center text-2xl font-bold manrope-font">2026</p>
+        </div>
+
+        <!-- Restorasi Juang -->
+        <div class="flex flex-col items-center" data-aos="zoom-in-up" data-aos-delay="500">
+          <img src="assets/img/kabinet/restorasijuang.png" alt="logo-restorasi" class="w-34 h-34 object-cover rounded-full bg-white p-2 mb-5" />
+          <h1 class="text-white text-center text-2xl font-extrabold manrope-font">Restorasi Juang</h1>
+          <p class="text-white text-center text-xl font-bold manrope-font">2025</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== PENGAJUAN SECTION ===================== -->
+    <section class="relative bg-white font-sans px-5 py-30 md:px-10 lg:px-20 xl:px-40" id="contact">
+      <div class="w-full relative">
+
+        <!-- Decorative Lines -->
+        <div data-aos="fade-up-right">
+          <div class="w-30 md:w-50 my-2 h-2 bg-gradient-to-r from-[#345FB4] to-[#182C53]"></div>
+          <div class="w-30 md:w-50 my-2 h-2 ml-10 bg-gradient-to-r from-[#345FB4] to-[#182C53]"></div>
+          <div class="w-30 md:w-50 my-2 h-2 ml-20 bg-gradient-to-r from-[#345FB4] to-[#182C53]"></div>
+        </div>
+
+        <div class="mt-10" data-aos="fade-up-right">
+          <h3 class="text-black text-xl md:text-2xl lg:text-3xl font-semibold">Punya Ide Proyek Digital?</h3>
+          <h2 class="text-black text-3xl md:text-4xl lg:text-5xl font-semibold">Wujudkan Bersama Kami</h2>
+
+          <div class="relative mt-10">
+            <div class="absolute inset-0 bg-[#345FB4] rounded-4xl z-0"></div>
+            <div class="relative bg-white border-2 border-[#345FB4] rounded-4xl p-6 md:p-10 shadow-2xl z-10 translate-x-1 -translate-y-1">
+              <p class="text-gray-800 text-sm md:text-lg lg:text-xl text-justify">
+                Himpunan Mahasiswa Komputer POLBAN membantu menjembatani kebutuhan inovasi
+                industri dengan talenta-talenta terbaik kami. Kami siap menjadi mitra strategis Anda untuk merancang dan
+                mengembangkan berbagai solusi teknologi.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-end mt-6" data-aos="fade-up">
+            <button class="bg-[#345FB4] hover:bg-blue-400 transition-all duration-300 ease-in-out hover:-translate-y-0.5 cursor-pointer text-white px-8 py-3 rounded-xl font-semibold shadow-lg text-sm md:text-lg lg:text-xl">
+              Ajukan Proyek Anda
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== PROMO SECTION ===================== -->
+    <section class="relative px-5 py-20 lg:px-10 xl:px-30 bg-[#345FB4] overflow-hidden xl:overflow-visible">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+
+        <!-- Text -->
+        <div class="flex flex-col md:items-start md:justify-center md:px-5 xl:px-10" data-aos="fade-right">
+          <h2 class="text-white text-center md:text-start text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold">
+            HIMAKOM SUPER APP
+          </h2>
+          <p class="text-white text-center md:text-start text-md md:text-xl lg:text-2xl font-medium mt-5">
+            Aplikasi Untuk Segala Kebutuhan HIMAKOM-mu. Dapatkan Sekarang!
+          </p>
+        </div>
+
+        <!-- Download Buttons -->
+        <div class="section-download flex items-center w-full mt-10" data-aos="fade-up">
+          <div class="relative text-center grid grid-flow-col gap-4 p-4 rounded-xl bg-[#2B2A2A] w-full">
+
+            <!-- Play Store -->
+            <div class="bg-[#1D1C1C] row-span-1 flex flex-col justify-center items-center rounded-xl py-5">
+              <img src="assets/img/play_store.png" alt="play store" class="w-10 mb-4" />
+              <p class="text-white text-sm font-medium">Download Untuk</p>
+              <p class="text-white text-sm font-semibold">Play Store</p>
+            </div>
+
+            <!-- App Store -->
+            <div class="bg-[#1D1C1C] row-span-1 flex flex-col justify-center items-center rounded-xl py-5">
+              <img src="assets/img/apple.png" alt="app store" class="w-10 mb-4" />
+              <p class="text-white text-sm font-medium">Download Untuk</p>
+              <p class="text-white text-sm font-semibold">App Store</p>
+            </div>
+
+            <!-- Phone Preview -->
+            <div class="bg-[#1D1C1C] row-span-2 flex justify-center items-center rounded-xl py-10 px-10 overflow-visible">
+              <img src="assets/img/hp.png" alt="app preview" class="absolute lg:bottom-[5px] lg:ml-10 w-auto h-50 lg:h-90 xl:h-130 transform -rotate-[3.47deg]" />
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER SECTION ===================== -->
+    <section class="relative bg-[#2B2A2A] flex flex-col px-8 md:px-20">
+
+      <!-- Logo + Socmed -->
+      <div class="section-information w-full flex items-center justify-between py-6 gap-6">
+        <div class="flex justify-center">
+          <img src="assets/img/himakom.png" alt="Logo Himakom" class="w-10 md:w-15 h-auto" />
+        </div>
+        <div class="medsos flex justify-evenly gap-4">
+          <img src="assets/img/instagram.png" alt="instagram" class="w-6 h-auto object-contain" />
+          <img src="assets/img/twitter.png" alt="twitter" class="w-6 h-auto object-contain" />
+          <img src="assets/img/facebook.png" alt="facebook" class="w-6 h-auto object-contain" />
+          <img src="assets/img/youtube.png" alt="youtube" class="w-6 h-auto object-contain" />
+        </div>
+      </div>
+
+      <!-- Maps + Contact -->
+      <div class="section-contact text-white py-10 flex-col justify-center">
+        <div class="flex flex-col lg:flex-row justify-center gap-10 mx-auto">
+
+          <!-- Google Maps Embed -->
+          <div class="maps w-70 md:w-100 h-40 md:h-60">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d294.415582870045!2d107.57211966618202!3d-6.870447712231869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e420a5e93f61%3A0xe356113d3d090726!2sDepartment%20of%20Computer%20Engineering%20and%20Informatics!5e0!3m2!1sen!2sid!4v1769935164410!5m2!1sen!2sid"
+              style="border:0;" width="100%" height="100%" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="contact-detail flex flex-col justify-center text-sm md:text-lg gap-4">
+            <p class="font-medium">Gedung JTK Polban</p>
+            <p>Ciwaruga, Parongpong, West Bandung Regency, West Java 40559</p>
+            <div class="flex items-center gap-3">
+              <img src="assets/img/email.png" alt="Email" class="w-5 h-5" />
+              <p>himakompolban@gmail.com</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="assets/img/phone.png" alt="Telepon" class="w-5 h-5" />
+              <p>082350002000</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="w-full flex flex-col sm:flex-row justify-between items-center text-center px-12 py-12 text-sm text-white gap-2 mt-auto">
+        <p>© Himpunan Mahasiswa Komputer 2023 - 2025</p>
+        <p>Made with Love</p>
+      </div>
+
+    </section>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+      // ===================== AOS Init =====================
+      AOS.init({
+        once: false,
+        duration: 1500,
+        easing: 'ease-in-out',
+      });
+
+      // ===================== Mobile Menu =====================
+      let showMobileMenu = false;
+
+      function toggleMobileMenu() {
+        showMobileMenu = !showMobileMenu;
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('hamburger-icon');
+
+        if (showMobileMenu) {
+          menu.classList.remove('mobile-menu-hidden');
+          icon.classList.add('hamburger-open');
+        } else {
+          menu.classList.add('mobile-menu-hidden');
+          icon.classList.remove('hamburger-open');
+        }
+      }
+
+      function closeMobileMenu() {
+        showMobileMenu = false;
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('hamburger-icon');
+        menu.classList.add('mobile-menu-hidden');
+        icon.classList.remove('hamburger-open');
+      }
+
+      // ===================== Scroll Spy =====================
+      const sections = ['home', 'kabinet', 'dbu', 'timeline', 'contact'];
+
+      function updateActiveNavLink(activeId) {
+        // Desktop nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const section = link.getAttribute('data-section');
+          link.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600', 'hover:text-blue-600', 'hover:border-b-2', 'hover:border-blue-600');
+          if (section === activeId) {
+            link.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+          } else {
+            link.classList.add('hover:text-blue-600', 'hover:border-b-2', 'hover:border-blue-600');
+          }
+        });
+
+        // Mobile nav links
+        document.querySelectorAll('.nav-link-mobile').forEach(link => {
+          const section = link.getAttribute('data-section');
+          link.classList.remove('text-blue-600', 'bg-blue-50', 'font-medium', 'text-gray-700');
+          if (section === activeId) {
+            link.classList.add('text-blue-600', 'bg-blue-50', 'font-medium');
+          } else {
+            link.classList.add('text-gray-700');
+          }
+        });
+      }
+
+      function onScroll() {
+        const scrollPosition = window.scrollY + 120; // offset navbar
+
+        for (const id of sections) {
+          const section = document.getElementById(id);
+          if (!section) continue;
+
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            updateActiveNavLink(id);
+            break;
+          }
+        }
+      }
+
+      window.addEventListener('scroll', onScroll);
+      // Set initial active link
+      onScroll();
+    </script>
+
+  </body>
+</html>
